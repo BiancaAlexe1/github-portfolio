@@ -344,6 +344,57 @@ footer {
   border-radius: 6px;
 }
 
+/* SEEK: full-width picture with the title on top, like the cover slide */
+.seek main {
+  --title-font: "Inter", "Segoe UI", sans-serif;
+}
+
+.seek main h1,
+.seek main h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.seek-hero {
+  position: relative;
+  background: #232323; /* same dark grey as the picture */
+}
+
+.seek-hero img {
+  width: 100%;
+  height: clamp(520px, 56.25vw, calc(100vh - 64px));
+  object-fit: cover;
+  object-position: left 70%;
+}
+
+.seek-hero div {
+  position: absolute;
+  top: 14%;
+  right: 5vw;
+  width: 29%;
+  text-align: right;
+}
+
+.seek-hero h1 {
+  font-size: clamp(4.5rem, 10vw, 9rem);
+  line-height: 1;
+}
+
+.seek-hero h1 span {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.seek-hero p {
+  margin-top: 16px;
+}
+
+.seek-hero .subtitle {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 .tinted { background: var(--violet); }
 .slim { padding-block: 36px; }
 
@@ -483,6 +534,27 @@ figcaption {
 }
 
 /* SMALLER SCREENS */
+@media (max-width: 1000px) {
+  /* Title first, then the picture below it */
+  .seek-hero {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .seek-hero div {
+    position: static;
+    width: auto;
+    padding: 40px 5vw 0;
+    text-align: left;
+  }
+
+  .seek-hero img {
+    height: auto;
+    aspect-ratio: 6 / 5;
+    object-position: 5% 50%;
+  }
+}
+
 @media (max-width: 700px) {
   .menu-button {
     display: block;
