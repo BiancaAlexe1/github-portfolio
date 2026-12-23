@@ -2,8 +2,10 @@
 :root {
   --paper: #f3e8ee;
   --pink: #dc6bad;
-  --purple: #4a1942;
-  --violet: #2e1c2b;
+  --gold: #f0c27b;
+  --blue: #9cc3ea;
+  --purple: #2f1233;
+  --violet: #140e1a;
   --black: #050404;
 
   --title-font: "Unbounded", "Trebuchet MS", sans-serif;
@@ -148,7 +150,7 @@ nav a.active {
   min-height: clamp(560px, calc(100vh - 64px), 860px);
   padding-block: 60px 190px; /* the bottom leaves room for the water */
   overflow: hidden;
-  background: linear-gradient(var(--black), var(--violet) 45%, var(--purple));
+  background: linear-gradient(var(--black), #0d0c1b 45%, #29143a);
 }
 
 .hero > div:first-child {
@@ -191,7 +193,7 @@ nav a.active {
     radial-gradient(ellipse 150px 5px at calc(var(--moon-x) - 12px) 53px, #f3e8ee77 60%, transparent),
     radial-gradient(ellipse 95px 4px at calc(var(--moon-x) + 8px) 76px, #f3e8ee55 60%, transparent),
     radial-gradient(ellipse 65px 4px at calc(var(--moon-x) - 6px) 101px, #f3e8ee38 60%, transparent),
-    linear-gradient(#7a3a6e, var(--purple));
+    linear-gradient(#3f2558, var(--black));
 }
 
 /* PETALS. Only transform and opacity are animated, because the browser can do
@@ -311,9 +313,9 @@ nav a.active {
 }
 
 /* PROJECT SECTIONS */
-.work { background: var(--black); }
-.modelling { background: var(--violet); }
-.playground { background: var(--pink); color: var(--black); }
+/* See-through tints, so the petals behind the page stay visible */
+.modelling { background: linear-gradient(transparent, #1b315c55 50%, transparent); }
+.playground { background: linear-gradient(transparent, #5c183f55 50%, transparent); }
 
 /* Rows that scroll sideways. The row runs to the edge of the screen,
    so the last visible square is cut off and shows there is more. */
@@ -417,13 +419,13 @@ nav a.active {
   font-weight: 600;
 }
 
-/* Placeholder colours, so neighbouring squares differ */
-.project:nth-child(3n + 1) .placeholder { background: var(--pink); color: var(--black); }
-.project:nth-child(3n + 2) .placeholder { background: var(--paper); color: var(--black); }
-.project:nth-child(3n) .placeholder { background: #94477f; color: #fff; }
+/* Placeholder colours: deep blue, plum and amber, so neighbouring squares differ */
+.project:nth-child(3n + 1) .placeholder { background: #1d3a5f; }
+.project:nth-child(3n + 2) .placeholder { background: #57204d; }
+.project:nth-child(3n) .placeholder { background: #6b4518; }
 
-.playground .project:nth-child(3n + 1) .placeholder { background: var(--purple); color: var(--paper); }
-.playground .project:nth-child(3n) .placeholder { background: var(--black); color: var(--paper); }
+.playground .project:nth-child(3n + 1) .placeholder { background: #6b4518; }
+.playground .project:nth-child(3n) .placeholder { background: #1d3a5f; }
 
 /* Main projects: the square and label use the project's own accent colour */
 .work .project .placeholder,
@@ -444,65 +446,55 @@ nav a.active {
   margin-top: 10px;
 }
 
-/* ABOUT ME: under the water of the title, getting darker towards the work */
-.about {
-  overflow: hidden; /* cuts the branch off at the edge of the screen */
-  background: linear-gradient(var(--purple), var(--violet) 55%, var(--black));
-}
-
+/* ABOUT ME */
 .intro {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 32px 64px;
-  align-items: center;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px 64px;
 }
 
-.about h2 {
-  line-height: 1.25;
+.intro .text {
+  font-size: 1.2rem;
 }
 
-/* Pale like the moon, with dark text on top */
-.card {
-  position: relative;
+.details {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 44px 64px;
-  margin-top: 150px;
-  padding: clamp(28px, 5vw, 64px);
-  border-radius: 20px;
-  background: var(--paper);
-  color: var(--black);
-  font-size: 1.1rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 64px;
 }
 
-/* The branch grows in from the right edge of the screen, over the corner */
-.card img {
-  position: absolute;
-  top: clamp(-185px, -13vw, -96px);
-  right: calc(-1 * max(5vw, (100vw - 1240px) / 2));
-  width: clamp(270px, 40vw, 520px);
-  height: auto;
+.panel {
+  --title: var(--gold);
+  padding: clamp(24px, 3.5vw, 44px);
+  border-top: 3px solid var(--title);
+  border-radius: 6px;
+  background: #17111f;
 }
 
-.card h3 {
+.panel.skills {
+  --title: var(--blue);
+}
+
+.panel h3 {
   margin-bottom: 14px;
-  color: var(--purple);
-  font: 700 1.35rem/1.2 var(--title-font);
+  color: var(--title);
+  font: 600 1.35rem/1.2 var(--title-font);
 }
 
-.card p {
-  max-width: 48ch;
+.panel * + h3 {
+  margin-top: 36px;
 }
 
-.card p + p {
+.panel p + p {
   margin-top: 4px;
 }
 
-.card p + p:has(strong) {
-  margin-top: 18px;
+.panel p + p:has(strong) {
+  margin-top: 16px;
 }
 
-.card ul {
+.panel ul {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -511,16 +503,33 @@ nav a.active {
   list-style: none;
 }
 
-.card li {
+.panel li {
   padding: 8px 16px;
-  border-radius: 8px;
-  background: var(--purple);
-  color: var(--paper);
+  border-radius: 6px;
+  background: #22304a;
+}
+
+/* BACKGROUND PETALS: they stay behind everything on the page */
+.drift {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.drift i {
+  position: absolute;
+  top: -20px;
+  width: 16px;
+  height: 12px;
+  border-radius: 90% 10% 70% 30%;
+  background: #e98cc2;
 }
 
 /* CONTACT */
 .contact {
-  background: var(--purple);
+  background: linear-gradient(transparent, var(--purple));
 }
 
 .email {
@@ -901,7 +910,7 @@ figcaption {
 
 @media (max-width: 700px) {
   .intro,
-  .card,
+  .details,
   .project-hero,
   .split,
   .columns,
@@ -930,10 +939,6 @@ figcaption {
   .facts,
   .steps {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .card {
-    margin-top: 110px;
   }
 
   /* The moon and the branch sit above the text */

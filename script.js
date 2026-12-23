@@ -79,5 +79,39 @@ if (petals) {
   }).observe(petals);
 }
 
+// BACKGROUND PETALS: every now and then one drifts down behind the page
+const drift = document.querySelector(".drift");
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+function random(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+function dropPetal() {
+  // Raise these two numbers (seconds) for fewer petals
+  setTimeout(dropPetal, random(7, 15) * 1000);
+  if (document.hidden || lessMotion.matches) return;
+
+  const petal = document.createElement("i");
+  const size = random(0.7, 1.3);
+  const turn = random(200, 500);
+  const sway = random(-120, 120);
+  const bottom = innerHeight + 40;
+  petal.style.left = random(3, 97) + "%";
+  drift.append(petal);
+
+  petal.animate(
+    [
+      { transform: `scale(${size})` },
+      { transform: `translate(${sway}px, ${bottom * 0.33}px) rotate(${turn * 0.4}deg) scale(${size})` },
+      { transform: `translate(${-sway / 2}px, ${bottom * 0.66}px) rotate(${turn * 0.6}deg) scale(${size})` },
+      { transform: `translate(${sway / 2}px, ${bottom}px) rotate(${turn}deg) scale(${size})` },
+    ],
+    { duration: random(16, 24) * 1000, easing: "linear" }
+  ).onfinish = () => petal.remove();
+}
+
+if (drift) dropPetal();
+
 // FOOTER: keep the year up to date
 document.querySelector("#year").textContent = new Date().getFullYear();
