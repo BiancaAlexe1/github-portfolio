@@ -140,15 +140,21 @@ nav a.active {
   cursor: pointer;
 }
 
-/* TITLE */
+/* TITLE: a moon above still water, with a cherry branch and a few falling petals */
 .hero {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;
   align-items: center;
-  padding-block: 40px;
-  background: var(--sky);
-  color: var(--coffee);
+  padding-block: 40px 136px; /* the bottom leaves room for the water */
+  overflow: hidden;
+  background: linear-gradient(var(--coffee), var(--violet) 45%, var(--amethyst));
+}
+
+.hero > div:first-child {
+  position: relative;
+  z-index: 3; /* keeps the text in front of the petals */
 }
 
 .hero p {
@@ -160,21 +166,141 @@ nav a.active {
 .hero img {
   width: 100%;
   height: auto;
-  max-height: 74vh;
+  max-height: max(300px, calc(100vh - 250px));
+}
+
+.hero .branch {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: min(58vw, 860px);
+}
+
+.water {
+  position: absolute;
+  inset: auto 0 0;
+  height: 120px;
+  /* the glow of the moon on top of the water */
+  background:
+    radial-gradient(ellipse 260px 90px at calc(50% + min(22.5vw, 310px)) 0, #f9dfe766, transparent),
+    linear-gradient(#5e2459, var(--amethyst));
+}
+
+/* PETALS. Only transform and opacity are animated, because the browser can do
+   that without redrawing the page. The petal and its ripples share one clock:
+   0-60% falling, 60% landing, 60-78% ripples, then a pause before it starts again. */
+.petals {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* --left: where it falls, --depth: how far up the water it lands */
+.petal {
+  position: absolute;
+  top: 0;
+  bottom: var(--depth);
+  left: var(--left);
+}
+
+.petal:nth-child(1) { --left: 10%; --depth: 62px; --time: 27s; --start: -5s; }
+.petal:nth-child(2) { --left: 31%; --depth: 28px; --time: 31s; --start: -17s; }
+.petal:nth-child(3) { --left: 49%; --depth: 84px; --time: 25s; --start: -9s; }
+.petal:nth-child(4) { --left: 88%; --depth: 40px; --time: 33s; --start: -26s; }
+.petal:nth-child(5) { --left: 68%; --depth: 20px; --time: 28s; --start: -1s; }
+
+.petal i {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  animation: fall var(--time) linear var(--start) infinite;
+}
+
+.petal i::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -8px;
+  width: 16px;
+  height: 12px;
+  border-radius: 90% 10% 70% 30%;
+  background: #f7b9cf;
+  animation: sway var(--time) ease-in-out var(--start) infinite;
+}
+
+.petal:nth-child(even) i::before {
+  background: #f49bbb;
+}
+
+/* Two rings, one after the other */
+.petal b::before,
+.petal b::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: -55px;
+  width: 110px;
+  height: 30px;
+  border: 2px solid #fbd3e0;
+  border-radius: 50%;
+  opacity: 0;
+  animation: ripple var(--time) ease-out var(--start) infinite;
+}
+
+.petal b::after {
+  animation-name: ripple-late;
+}
+
+@keyframes fall {
+  0% { transform: translateY(calc(-100% - 20px)); opacity: 1; }
+  60%, 68% { transform: none; opacity: 1; }
+  76%, 100% { transform: none; opacity: 0; }
+}
+
+@keyframes sway {
+  0% { transform: translateX(-60px) rotate(-40deg); }
+  12% { transform: translateX(-10px) rotate(50deg); }
+  24% { transform: translateX(-45px) rotate(-20deg); }
+  36% { transform: translateX(15px) rotate(80deg); }
+  48% { transform: translateX(-20px) rotate(10deg); }
+  60%, 100% { transform: rotate(35deg) scaleY(0.7); }
+}
+
+@keyframes ripple {
+  0%, 60% { transform: scale(0.08); opacity: 0; }
+  60.5% { transform: scale(0.1); opacity: 1; }
+  67% { opacity: 0.65; }
+  74%, 100% { transform: none; opacity: 0; }
+}
+
+@keyframes ripple-late {
+  0%, 63% { transform: scale(0.08); opacity: 0; }
+  63.5% { transform: scale(0.1); opacity: 0.9; }
+  70% { opacity: 0.5; }
+  78%, 100% { transform: scale(0.8); opacity: 0; }
+}
+
+/* script.js adds this when the title is off screen */
+.petals.paused i,
+.petals.paused ::before,
+.petals.paused ::after {
+  animation-play-state: paused;
 }
 
 .button {
   display: inline-block;
   padding: 14px 26px;
   border-radius: 8px;
-  background: var(--coffee);
-  color: var(--paper);
+  background: var(--sky);
+  color: var(--coffee);
   font-weight: 600;
   text-decoration: none;
 }
 
 .button:hover {
-  background: var(--amethyst);
+  background: var(--paper);
 }
 
 /* PROJECT SECTIONS */
@@ -817,8 +943,23 @@ figcaption {
     grid-template-columns: 1fr 1fr;
   }
 
+  .hero {
+    padding-block: 84px 124px;
+  }
+
   .hero img {
-    max-height: 48vh;
+    max-height: 42vh;
+  }
+
+  .hero .branch {
+    width: 64vw;
+  }
+
+  .water {
+    height: 110px;
+    background:
+      radial-gradient(ellipse 170px 80px at 50% 0, #f9dfe766, transparent),
+      linear-gradient(#5e2459, var(--amethyst));
   }
 }
 
@@ -826,5 +967,9 @@ figcaption {
   html,
   .row {
     scroll-behavior: auto;
+  }
+
+  .petals {
+    display: none;
   }
 }

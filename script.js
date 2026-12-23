@@ -70,5 +70,14 @@ document.querySelectorAll(".row-section").forEach((section) => {
   updateArrows();
 });
 
+// PETALS: pause them when the title is off screen
+const petals = document.querySelector(".petals");
+
+if (petals) {
+  new IntersectionObserver(([entry]) => {
+    petals.classList.toggle("paused", !entry.isIntersecting);
+  }).observe(petals);
+}
+
 // FOOTER: keep the year up to date
 document.querySelector("#year").textContent = new Date().getFullYear();
