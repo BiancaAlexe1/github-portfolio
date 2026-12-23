@@ -177,7 +177,7 @@ nav a.active {
 
 /* PROJECT SECTIONS */
 .work { background: var(--coffee); }
-.personal { background: var(--amethyst); }
+.personal { background: var(--violet); }
 
 .projects {
   display: grid;
@@ -252,26 +252,70 @@ nav a.active {
   margin-top: 10px;
 }
 
-/* ABOUT AND SKILLS */
+/* ABOUT ME */
 .about {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px 64px;
+  align-items: center;
+  overflow: hidden; /* cuts the big circle off at the edge */
+  background: var(--amethyst);
+}
+
+.about > div {
+  align-self: start;
+}
+
+.about > .text {
+  align-self: center;
+}
+
+/* The big circle behind "Hello!", with two small bubbles */
+.about h2 {
+  position: relative;
+  z-index: 0;
+  padding: 110px 0;
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 700;
+}
+
+.about h2::before,
+.about h2::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+}
+
+.about h2::before {
+  top: 50%;
+  left: -110px;
+  width: 330px;
+  height: 330px;
+  background: #6d1868;
+  box-shadow: 0 0 0 16px #50104c;
+  transform: translateY(-50%);
+}
+
+.about h2::after {
+  bottom: 14px;
+  left: 236px;
+  width: 38px;
+  height: 38px;
   background: var(--teal);
-  color: var(--coffee);
+  box-shadow: 46px -34px 0 -8px var(--sky);
 }
 
-.about p {
-  max-width: 45ch;
-  margin-top: 16px;
+.about h3 {
+  color: #5fdcdc;
+}
+
+.about h3 + p {
   font-size: 1.15rem;
+  margin: 4px 0 28px;
 }
 
-.skills p {
-  margin: 4px 0 24px;
-}
-
-.skills ul {
+.about ul {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -280,16 +324,29 @@ nav a.active {
   list-style: none;
 }
 
-.skills li {
+.about li {
   padding: 8px 16px;
   border-radius: 8px;
   background: var(--coffee);
-  color: var(--paper);
+}
+
+.about dl {
+  margin: 4px 0 0;
+  font-size: 1.15rem;
+}
+
+.about dt {
+  font-weight: 600;
+}
+
+.about dd {
+  max-width: 55ch;
+  margin: 4px 0 20px;
 }
 
 /* CONTACT */
 .contact {
-  background: var(--violet);
+  background: var(--amethyst);
 }
 
 .email {
