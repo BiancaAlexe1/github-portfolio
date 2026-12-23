@@ -517,6 +517,7 @@ footer {
   font-size: 1.15rem;
 }
 
+.text h2 + p,
 .text p + p {
   margin-top: 16px;
 }
@@ -567,6 +568,7 @@ figure img {
 }
 
 figcaption {
+  max-width: 55ch;
   margin-top: 10px;
 }
 
@@ -581,16 +583,19 @@ figcaption {
 }
 
 .steps li {
-  padding: 16px 18px;
+  padding: 18px;
   border-radius: 8px;
   background: var(--accent);
   color: var(--coffee);
-  font-weight: 600;
   counter-increment: step;
 }
 
-.steps li::before {
+.steps h3::before {
   content: counter(step) ". ";
+}
+
+.steps p {
+  margin-top: 6px;
 }
 
 .next {
