@@ -11,6 +11,11 @@
   --body-font: "Figtree", "Segoe UI", sans-serif;
 }
 
+/* PROJECT COLOURS: used on the project's page and its square on the landing page */
+.byou { --accent: #e3b5ab; }
+.seek { --accent: #f2594b; }
+.neighbourhood { --accent: #7fb6d6; }
+
 /* BASICS */
 * {
   box-sizing: border-box;
@@ -172,18 +177,13 @@ nav a.active {
 
 /* PROJECT SECTIONS */
 .work { background: var(--coffee); }
-.more { background: var(--amethyst); }
+.personal { background: var(--amethyst); }
 
 .projects {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 40px 28px;
   margin-top: 40px;
-}
-
-/* Bigger squares for the main projects */
-.projects.large {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
 }
 
 .project h3 {
@@ -232,6 +232,25 @@ nav a.active {
 .project:nth-child(3n + 1) .placeholder { background: var(--sky); color: var(--coffee); }
 .project:nth-child(3n + 2) .placeholder { background: var(--teal); color: var(--coffee); }
 .project:nth-child(3n) .placeholder { background: var(--paper); color: var(--coffee); }
+
+/* Main projects: the square and label use the project's own accent colour */
+.work .project .placeholder,
+.category {
+  background: var(--accent);
+  color: var(--coffee);
+}
+
+.category {
+  width: fit-content;
+  margin-top: 18px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.category + h3 {
+  margin-top: 10px;
+}
 
 /* ABOUT AND SKILLS */
 .about {
@@ -289,9 +308,7 @@ footer {
   padding: 24px max(5vw, calc((100% - 1240px) / 2));
 }
 
-/* PROJECT PAGES: each project has its own accent colour */
-.byou { --accent: #e3b5ab; }
-.neighbourhood { --accent: #7fb6d6; }
+/* PROJECT PAGES */
 
 .project-hero,
 .split {
@@ -367,6 +384,37 @@ footer {
 .split img {
   width: 100%;
   height: auto;
+}
+
+/* White background, so pictures with a white background blend in */
+.light {
+  background: #fff;
+  color: var(--coffee);
+}
+
+.wide {
+  width: 100%;
+  height: auto;
+  margin-top: 28px;
+  border-radius: 6px;
+}
+
+.parts {
+  columns: 3 220px;
+  margin: 28px 0 0;
+  padding-left: 1.2em;
+}
+
+.parts li {
+  margin-bottom: 8px;
+}
+
+.drawings {
+  margin-top: 64px;
+}
+
+.drawings img {
+  max-width: 420px;
 }
 
 .columns {

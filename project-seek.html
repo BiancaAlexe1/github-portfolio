@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seek | Alexe Bianca</title>
+  <meta name="description" content="Seek: a small rescue robot that finds earthquake survivors, reads their vital signs and creates a priority list for rescue teams.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Unbounded:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="seek">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <a class="logo" href="index.html">Alexe Bianca</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="index.html#work">Selected work</a>
+      <a href="index.html#personal">Personal work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- TITLE -->
+    <section class="band project-hero">
+      <div>
+        <h1>Seek</h1>
+        <p class="subtitle">A micro-mobility ground robot and autonomous deployment system</p>
+        <p>A small robot that finds and communicates with survivors after an earthquake, monitors their vital signs and helps rescuers decide who to reach first.</p>
+      </div>
+      <img src="images/seek-robot.jpg" alt="Seek, a small white rescue robot with two wheels and glowing red rings, lighting the dark ground ahead" width="846" height="716">
+    </section>
+
+    <!-- FACTS: fill in the role, type and tools -->
+    <section class="band slim" aria-label="Project facts">
+      <dl class="facts">
+        <div>
+          <dt>Role</dt>
+          <dd>Insert role here</dd>
+        </div>
+        <div>
+          <dt>Type</dt>
+          <dd>Insert type here</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>Insert tools here</dd>
+        </div>
+        <div>
+          <dt>Focus</dt>
+          <dd>Product design</dd>
+          <dd>Earthquake rescue</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- IDEA -->
+    <section class="band tinted">
+      <div class="split">
+        <h2>Who needs help first?</h2>
+        <div class="text">
+          <p>Finding survivors is only the first step. Rescue teams also need to know who needs urgent attention.</p>
+          <p>Seek applies a wearable patch that gathers a survivor's vital signs and shares them with the team in real time. The readings become a priority list, so teams can save more lives, faster.</p>
+        </div>
+      </div>
+      <ol class="steps" aria-label="From finding a survivor to a priority list">
+        <li>Locate the survivor</li>
+        <li>Apply the patch</li>
+        <li>Share vital signs</li>
+        <li>Build the priority list</li>
+      </ol>
+    </section>
+
+    <!-- MISSION -->
+    <section class="band">
+      <h2>A rescue mission</h2>
+      <div class="gallery three">
+        <figure>
+          <img src="images/seek-drone.jpg" alt="A white rescue drone dropping a Seek robot over a ruined city" width="709" height="709" loading="lazy">
+          <figcaption><strong>Drone deployment.</strong> A drone drops the robots one by one.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/seek-patch.jpg" alt="A Seek robot on the forehead of a survivor lying in rubble" width="709" height="709" loading="lazy">
+          <figcaption><strong>In action.</strong> Seek identifies the survivor and applies the patch.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/seek-return.jpg" alt="A Seek robot driving up the ramp of a landed drone" width="709" height="709" loading="lazy">
+          <figcaption><strong>Post-rescue.</strong> With a two-hour battery life, Seek returns to base.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PARTS -->
+    <section class="band light">
+      <h2>What is inside</h2>
+      <img class="wide" src="images/seek-exploded.jpg" alt="Exploded view of the robot: wheel cover, spines, motor, rings, body and sensors" width="1395" height="347" loading="lazy">
+      <ul class="parts">
+        <li>DC and rotational servo motors</li>
+        <li>Camera</li>
+        <li>LiDAR</li>
+        <li>Skin-adhesive bio-electrode</li>
+        <li>Pulley expansion mechanism</li>
+        <li>Vacuum</li>
+        <li>Microspines</li>
+        <li>Speaker</li>
+        <li>Microphone</li>
+        <li>Flashlight</li>
+      </ul>
+      <div class="split drawings">
+        <h2>Microspines and pulley expansion mechanism</h2>
+        <img src="images/seek-drawings.jpg" alt="Line drawings of the robot from four angles" width="464" height="448" loading="lazy">
+      </div>
+    </section>
+
+    <!-- NEXT PROJECT -->
+    <a class="band next" href="project-neighbourhood.html">Next project: Neighbourhood Identity</a>
+  </main>
+
+  <footer>© <span id="year">2026</span> Alexe Bianca</footer>
+</body>
+</html>
