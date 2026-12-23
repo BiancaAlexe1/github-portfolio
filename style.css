@@ -1,0 +1,320 @@
+/* COLOURS: change the palette here and the whole site follows */
+:root {
+  --sky: #01baef;
+  --teal: #0cbaba;
+  --amethyst: #380036;
+  --violet: #26081c;
+  --coffee: #150811;
+  --paper: #f8f0f6;
+
+  --title-font: "Unbounded", "Trebuchet MS", sans-serif;
+  --body-font: "Figtree", "Segoe UI", sans-serif;
+}
+
+/* BASICS */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px; /* keeps headings clear of the sticky menu */
+}
+
+body {
+  margin: 0;
+  background: var(--coffee);
+  color: var(--paper);
+  font: 17px/1.55 var(--body-font);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2 {
+  font-family: var(--title-font);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 500;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* A full-width strip of colour whose content stays centred */
+.band {
+  padding: clamp(48px, 7vw, 96px) max(5vw, calc((100% - 1240px) / 2));
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 20;
+  padding: 12px;
+  background: var(--paper);
+  color: var(--coffee);
+}
+
+/* NAVIGATION */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 0 max(5vw, calc((100% - 1240px) / 2));
+  background: var(--coffee);
+}
+
+.logo {
+  font-family: var(--title-font);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  padding: 10px 0;
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+  border-color: var(--sky);
+}
+
+.menu-button {
+  display: none;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--sky);
+  color: var(--coffee);
+  font: 600 1rem var(--body-font);
+  cursor: pointer;
+}
+
+/* TITLE */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  padding-block: 40px;
+  background: var(--sky);
+  color: var(--coffee);
+}
+
+.hero p {
+  max-width: 30ch;
+  margin: 20px 0 32px;
+  font-size: 1.3rem;
+}
+
+.hero img {
+  width: 100%;
+  height: auto;
+  max-height: 74vh;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 8px;
+  background: var(--coffee);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--amethyst);
+}
+
+/* PROJECT SECTIONS */
+.product { background: var(--coffee); }
+.ux { background: var(--amethyst); }
+.modelling { background: var(--violet); }
+.code { background: var(--teal); color: var(--coffee); }
+.art { background: var(--coffee); }
+
+.intro {
+  max-width: 50ch;
+  margin-top: 12px;
+  font-size: 1.15rem;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 40px 28px;
+  margin-top: 40px;
+}
+
+.project h3 {
+  margin: 18px 0 6px;
+}
+
+.tools {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* The square: works for the placeholder and for a real image */
+.placeholder,
+.project img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--amethyst);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+/* Placeholder colours, so neighbouring squares differ */
+.project:nth-child(3n + 1) .placeholder { background: var(--sky); color: var(--coffee); }
+.project:nth-child(3n + 2) .placeholder { background: var(--teal); color: var(--coffee); }
+.project:nth-child(3n) .placeholder { background: var(--paper); color: var(--coffee); }
+.code .project:nth-child(3n + 2) .placeholder { background: var(--amethyst); color: var(--paper); }
+
+/* ABOUT AND SKILLS */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  background: var(--sky);
+  color: var(--coffee);
+}
+
+.about p {
+  max-width: 45ch;
+  margin-top: 16px;
+  font-size: 1.15rem;
+}
+
+.skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--coffee);
+  color: var(--paper);
+}
+
+/* CONTACT */
+.contact {
+  background: var(--amethyst);
+}
+
+.email {
+  display: inline-block;
+  margin: 20px 0;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+}
+
+.contact p a {
+  display: inline-block;
+  margin-right: 20px;
+  padding: 10px 0;
+}
+
+footer {
+  padding: 24px max(5vw, calc((100% - 1240px) / 2));
+}
+
+/* SMALLER SCREENS */
+@media (max-width: 900px) {
+  .menu-button {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 5vw 20px;
+    background: var(--coffee);
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero,
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .hero img {
+    max-height: 48vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
