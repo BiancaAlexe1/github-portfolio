@@ -1,11 +1,10 @@
 /* COLOURS: change the palette here and the whole site follows */
 :root {
-  --sky: #01baef;
-  --teal: #0cbaba;
-  --amethyst: #380036;
-  --violet: #26081c;
-  --coffee: #150811;
-  --paper: #f8f0f6;
+  --paper: #f3e8ee;
+  --pink: #dc6bad;
+  --purple: #4a1942;
+  --violet: #2e1c2b;
+  --black: #050404;
 
   --title-font: "Unbounded", "Trebuchet MS", sans-serif;
   --body-font: "Figtree", "Segoe UI", sans-serif;
@@ -15,8 +14,8 @@
 .byou { --accent: #e3b5ab; }
 .seek { --accent: #f2594b; }
 .neighbourhood { --accent: #7fb6d6; }
-.see-rise { --accent: #5fd6c4; }
-.thesis { --accent: #f0c35a; }
+.see-rise { --accent: #a99be8; }
+.thesis { --accent: #dc6bad; }
 
 /* BASICS */
 * {
@@ -30,7 +29,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--coffee);
+  background: var(--black);
   color: var(--paper);
   font: 17px/1.55 var(--body-font);
 }
@@ -90,7 +89,7 @@ a {
   z-index: 20;
   padding: 12px;
   background: var(--paper);
-  color: var(--coffee);
+  color: var(--black);
 }
 
 /* NAVIGATION */
@@ -103,7 +102,7 @@ a {
   justify-content: space-between;
   min-height: 64px;
   padding: 0 max(5vw, calc((100% - 1240px) / 2));
-  background: var(--coffee);
+  background: var(--black);
 }
 
 .logo {
@@ -125,7 +124,7 @@ nav a {
 
 nav a:hover,
 nav a.active {
-  border-color: var(--sky);
+  border-color: var(--pink);
 }
 
 .menu-button {
@@ -134,8 +133,8 @@ nav a.active {
   padding: 0 18px;
   border: 0;
   border-radius: 8px;
-  background: var(--sky);
-  color: var(--coffee);
+  background: var(--pink);
+  color: var(--black);
   font: 600 1rem var(--body-font);
   cursor: pointer;
 }
@@ -149,7 +148,7 @@ nav a.active {
   min-height: clamp(560px, calc(100vh - 64px), 860px);
   padding-block: 60px 190px; /* the bottom leaves room for the water */
   overflow: hidden;
-  background: linear-gradient(var(--coffee), var(--violet) 45%, var(--amethyst));
+  background: linear-gradient(var(--black), var(--violet) 45%, var(--purple));
 }
 
 .hero > div:first-child {
@@ -192,7 +191,7 @@ nav a.active {
     radial-gradient(ellipse 150px 5px at calc(var(--moon-x) - 12px) 53px, #f3e8ee77 60%, transparent),
     radial-gradient(ellipse 95px 4px at calc(var(--moon-x) + 8px) 76px, #f3e8ee55 60%, transparent),
     radial-gradient(ellipse 65px 4px at calc(var(--moon-x) - 6px) 101px, #f3e8ee38 60%, transparent),
-    linear-gradient(#6a2c60, var(--amethyst));
+    linear-gradient(#7a3a6e, var(--purple));
 }
 
 /* PETALS. Only transform and opacity are animated, because the browser can do
@@ -301,8 +300,8 @@ nav a.active {
   display: inline-block;
   padding: 14px 26px;
   border-radius: 8px;
-  background: var(--sky);
-  color: var(--coffee);
+  background: var(--pink);
+  color: var(--black);
   font-weight: 600;
   text-decoration: none;
 }
@@ -312,9 +311,9 @@ nav a.active {
 }
 
 /* PROJECT SECTIONS */
-.work { background: var(--coffee); }
+.work { background: var(--black); }
 .modelling { background: var(--violet); }
-.playground { background: var(--teal); color: var(--coffee); }
+.playground { background: var(--pink); color: var(--black); }
 
 /* Rows that scroll sideways. The row runs to the edge of the screen,
    so the last visible square is cut off and shows there is more. */
@@ -374,7 +373,7 @@ nav a.active {
 
 .arrows button:hover {
   background: var(--paper);
-  color: var(--coffee);
+  color: var(--black);
 }
 
 .arrows button:disabled {
@@ -413,23 +412,24 @@ nav a.active {
 .placeholder {
   display: grid;
   place-items: center;
-  background: var(--amethyst);
+  background: var(--purple);
   color: var(--paper);
   font-weight: 600;
 }
 
 /* Placeholder colours, so neighbouring squares differ */
-.project:nth-child(3n + 1) .placeholder { background: var(--sky); color: var(--coffee); }
-.project:nth-child(3n + 2) .placeholder { background: var(--teal); color: var(--coffee); }
-.project:nth-child(3n) .placeholder { background: var(--paper); color: var(--coffee); }
+.project:nth-child(3n + 1) .placeholder { background: var(--pink); color: var(--black); }
+.project:nth-child(3n + 2) .placeholder { background: var(--paper); color: var(--black); }
+.project:nth-child(3n) .placeholder { background: #94477f; color: #fff; }
 
-.playground .project:nth-child(3n + 2) .placeholder { background: var(--amethyst); color: var(--paper); }
+.playground .project:nth-child(3n + 1) .placeholder { background: var(--purple); color: var(--paper); }
+.playground .project:nth-child(3n) .placeholder { background: var(--black); color: var(--paper); }
 
 /* Main projects: the square and label use the project's own accent colour */
 .work .project .placeholder,
 .category {
   background: var(--accent);
-  color: var(--coffee);
+  color: var(--black);
 }
 
 .category {
@@ -451,7 +451,7 @@ nav a.active {
   gap: 56px 64px;
   align-items: center;
   overflow: hidden; /* cuts the big circle off at the edge */
-  background: var(--amethyst);
+  background: var(--purple);
 }
 
 .about > div {
@@ -484,8 +484,8 @@ nav a.active {
   left: -110px;
   width: 330px;
   height: 330px;
-  background: #6d1868;
-  box-shadow: 0 0 0 16px #50104c;
+  background: #7d3270;
+  box-shadow: 0 0 0 16px #612659;
   transform: translateY(-50%);
 }
 
@@ -494,12 +494,12 @@ nav a.active {
   left: 236px;
   width: 38px;
   height: 38px;
-  background: var(--teal);
-  box-shadow: 46px -34px 0 -8px var(--sky);
+  background: var(--pink);
+  box-shadow: 46px -34px 0 -8px var(--paper);
 }
 
 .about h3 {
-  color: #5fdcdc;
+  color: #ec97c8;
 }
 
 .about h3 + p {
@@ -519,7 +519,7 @@ nav a.active {
 .about li {
   padding: 8px 16px;
   border-radius: 8px;
-  background: var(--coffee);
+  background: var(--black);
 }
 
 .about dl {
@@ -538,7 +538,7 @@ nav a.active {
 
 /* CONTACT */
 .contact {
-  background: var(--amethyst);
+  background: var(--purple);
 }
 
 .email {
@@ -570,7 +570,7 @@ footer {
 .project-hero,
 .accent {
   background: var(--accent);
-  color: var(--coffee);
+  color: var(--black);
 }
 
 .project-hero h1 {
@@ -704,7 +704,7 @@ footer {
 /* What is inside: dark wall, white floor, with the parts standing on the line */
 .inside {
   background: #fff;
-  color: var(--coffee);
+  color: var(--black);
 }
 
 .inside h2 {
@@ -739,7 +739,7 @@ footer {
 
 .seek .next {
   background: var(--accent);
-  color: var(--coffee);
+  color: var(--black);
 }
 
 .tinted { background: var(--violet); }
@@ -851,7 +851,7 @@ figcaption {
   padding: 18px;
   border-radius: 8px;
   background: var(--accent);
-  color: var(--coffee);
+  color: var(--black);
   counter-increment: step;
 }
 
@@ -866,7 +866,7 @@ figcaption {
 .next {
   display: block;
   padding-block: 48px;
-  background: var(--amethyst);
+  background: var(--purple);
   font: 500 clamp(1.25rem, 3vw, 2rem) / 1.3 var(--title-font);
 }
 
@@ -906,7 +906,7 @@ figcaption {
     flex-direction: column;
     gap: 0;
     padding: 8px 5vw 20px;
-    background: var(--coffee);
+    background: var(--black);
   }
 
   nav.open {
