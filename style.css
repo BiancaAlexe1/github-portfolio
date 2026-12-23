@@ -444,96 +444,78 @@ nav a.active {
   margin-top: 10px;
 }
 
-/* ABOUT ME */
+/* ABOUT ME: under the water of the title, getting darker towards the work */
 .about {
+  overflow: hidden; /* cuts the branch off at the edge of the screen */
+  background: linear-gradient(var(--purple), var(--violet) 55%, var(--black));
+}
+
+.intro {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 56px 64px;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 32px 64px;
   align-items: center;
-  overflow: hidden; /* cuts the big circle off at the edge */
-  background: var(--purple);
 }
 
-.about > div {
-  align-self: start;
-}
-
-.about > .text {
-  align-self: center;
-}
-
-/* The big circle behind "Hello!", with two small bubbles */
 .about h2 {
+  line-height: 1.25;
+}
+
+/* Pale like the moon, with dark text on top */
+.card {
   position: relative;
-  z-index: 0;
-  padding: 110px 0;
-  font-size: clamp(2.75rem, 6vw, 4.5rem);
-  font-weight: 700;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 44px 64px;
+  margin-top: 150px;
+  padding: clamp(28px, 5vw, 64px);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--black);
+  font-size: 1.1rem;
 }
 
-.about h2::before,
-.about h2::after {
-  content: "";
+/* The branch grows in from the right edge of the screen, over the corner */
+.card img {
   position: absolute;
-  z-index: -1;
-  border-radius: 50%;
+  top: clamp(-185px, -13vw, -96px);
+  right: calc(-1 * max(5vw, (100vw - 1240px) / 2));
+  width: clamp(270px, 40vw, 520px);
+  height: auto;
 }
 
-.about h2::before {
-  top: 50%;
-  left: -110px;
-  width: 330px;
-  height: 330px;
-  background: #7d3270;
-  box-shadow: 0 0 0 16px #612659;
-  transform: translateY(-50%);
+.card h3 {
+  margin-bottom: 14px;
+  color: var(--purple);
+  font: 700 1.35rem/1.2 var(--title-font);
 }
 
-.about h2::after {
-  bottom: 14px;
-  left: 236px;
-  width: 38px;
-  height: 38px;
-  background: var(--pink);
-  box-shadow: 46px -34px 0 -8px var(--paper);
+.card p {
+  max-width: 48ch;
 }
 
-.about h3 {
-  color: #ec97c8;
+.card p + p {
+  margin-top: 4px;
 }
 
-.about h3 + p {
-  font-size: 1.15rem;
-  margin: 4px 0 28px;
+.card p + p:has(strong) {
+  margin-top: 18px;
 }
 
-.about ul {
+.card ul {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 10px 0 28px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.about li {
+.card li {
   padding: 8px 16px;
   border-radius: 8px;
-  background: var(--black);
-}
-
-.about dl {
-  margin: 4px 0 0;
-  font-size: 1.15rem;
-}
-
-.about dt {
-  font-weight: 600;
-}
-
-.about dd {
-  max-width: 55ch;
-  margin: 4px 0 20px;
+  background: var(--purple);
+  color: var(--paper);
 }
 
 /* CONTACT */
@@ -753,7 +735,6 @@ footer {
 }
 
 .facts dt {
-  color: var(--accent);
   font-weight: 600;
 }
 
@@ -772,8 +753,8 @@ footer {
 }
 
 .text h3 {
+  font-weight: 700;
   margin-bottom: 8px;
-  color: var(--accent);
 }
 
 /* A spot that still needs your text: write it, then remove class="todo" */
@@ -809,7 +790,7 @@ footer {
 }
 
 .columns h3 {
-  color: var(--accent);
+  font-weight: 700;
 }
 
 .gallery {
@@ -919,7 +900,8 @@ figcaption {
 }
 
 @media (max-width: 700px) {
-  .about,
+  .intro,
+  .card,
   .project-hero,
   .split,
   .columns,
@@ -948,6 +930,10 @@ figcaption {
   .facts,
   .steps {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .card {
+    margin-top: 110px;
   }
 
   /* The moon and the branch sit above the text */
