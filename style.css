@@ -395,6 +395,104 @@ footer {
   line-height: 1.35;
 }
 
+.seek main {
+  background: #191916; /* same black as the exploded view */
+}
+
+.seek .facts {
+  grid-template-columns: 2fr 1fr 2fr;
+  gap: 24px 64px;
+}
+
+/* The three steps, joined by a glowing red line like the rings on the robot */
+.mission {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mission li {
+  position: relative;
+  padding: 56px 48px 0 0;
+}
+
+.mission li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border: 5px solid #ff1e14;
+  border-radius: 50%;
+  background: #191916;
+  box-shadow: 0 0 22px #ff1e14;
+}
+
+.mission li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 30px;
+  width: calc(100% - 30px);
+  height: 2px;
+  background: #ff1e14;
+}
+
+.mission h3 {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+}
+
+.mission p {
+  max-width: 44ch;
+  font-size: 1.15rem;
+}
+
+/* What is inside: dark wall, white floor, with the parts standing on the line */
+.inside {
+  background: #fff;
+  color: var(--coffee);
+}
+
+.inside h2 {
+  padding-bottom: 32px;
+  background: #191916;
+  color: var(--paper);
+}
+
+.exploded {
+  background: linear-gradient(#191916 21.6%, #bfbfbf 21.6%, #bfbfbf 27%, #fff 31%);
+}
+
+.exploded img {
+  width: min(100%, 1395px);
+  height: auto;
+  margin: 0 auto;
+  /* fades the picture into the background on the sides and bottom */
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(#000 88%, transparent);
+  mask-composite: intersect;
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 14px 28px;
+  margin: 0;
+  padding-top: 32px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+.seek .next {
+  background: var(--accent);
+  color: var(--coffee);
+}
+
 .tinted { background: var(--violet); }
 .slim { padding-block: 36px; }
 
@@ -435,37 +533,6 @@ footer {
 .split img {
   width: 100%;
   height: auto;
-}
-
-/* White background, so pictures with a white background blend in */
-.light {
-  background: #fff;
-  color: var(--coffee);
-}
-
-.wide {
-  width: 100%;
-  height: auto;
-  margin-top: 28px;
-  border-radius: 6px;
-}
-
-.parts {
-  columns: 3 220px;
-  margin: 28px 0 0;
-  padding-left: 1.2em;
-}
-
-.parts li {
-  margin-bottom: 8px;
-}
-
-.drawings {
-  margin-top: 64px;
-}
-
-.drawings img {
-  max-width: 420px;
 }
 
 .columns {
@@ -591,6 +658,22 @@ figcaption {
   .gallery.three,
   .gallery.screens {
     grid-template-columns: 1fr;
+  }
+
+  .seek .facts,
+  .mission {
+    grid-template-columns: 1fr;
+  }
+
+  .mission li {
+    padding: 0 0 40px 56px;
+  }
+
+  .mission li:not(:last-child)::after {
+    top: 30px;
+    left: 14px;
+    width: 2px;
+    height: calc(100% - 30px);
   }
 
   .facts,
