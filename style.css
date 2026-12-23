@@ -15,6 +15,7 @@
 .byou { --accent: #e3b5ab; }
 .seek { --accent: #f2594b; }
 .neighbourhood { --accent: #7fb6d6; }
+.see-rise { --accent: #5fd6c4; }
 .thesis { --accent: #f0c35a; }
 
 /* BASICS */
@@ -181,23 +182,77 @@ nav a.active {
 .modelling { background: var(--violet); }
 .playground { background: var(--teal); color: var(--coffee); }
 
-.projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 40px 28px;
-  margin-top: 40px;
+/* Rows that scroll sideways. The row runs to the edge of the screen,
+   so the last visible square is cut off and shows there is more. */
+.row-section {
+  padding-inline: 0;
+}
+
+.row-head,
+.row {
+  padding-inline: max(5vw, calc((100% - 1240px) / 2));
+}
+
+.row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  gap: 28px;
+  margin-top: 32px;
+  padding-bottom: 28px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-padding-inline: max(5vw, calc((100% - 1240px) / 2));
+  scroll-snap-type: x proximity;
+  scrollbar-color: currentColor transparent;
+}
+
+.row .project {
+  flex: none;
+  width: min(72vw, 380px);
+  scroll-snap-align: start;
+}
+
+.row:focus-visible {
+  outline-offset: -3px;
+}
+
+.arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.arrows button {
+  width: 48px;
+  height: 48px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: 600 1.25rem var(--body-font);
+  cursor: pointer;
+}
+
+.arrows button:hover {
+  background: var(--paper);
+  color: var(--coffee);
+}
+
+.arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .project h3 {
   margin: 18px 0 6px;
 }
 
-/* Main projects: two bigger squares per row */
-.projects.large {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
-}
-
-.large h3 {
+.work h3 {
   font-size: 1.5rem;
 }
 
@@ -209,12 +264,6 @@ nav a.active {
 .project a:hover h3 {
   text-decoration: underline;
   text-underline-offset: 5px;
-}
-
-.tools {
-  margin-top: 10px;
-  font-size: 0.95rem;
-  font-weight: 600;
 }
 
 /* The square: works for the placeholder and for a real image */
@@ -774,7 +823,8 @@ figcaption {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  .row {
     scroll-behavior: auto;
   }
 }

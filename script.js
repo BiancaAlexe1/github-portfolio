@@ -45,5 +45,30 @@ document.querySelectorAll("main section").forEach((section) => {
   sectionObserver.observe(section);
 });
 
+// SCROLLING ROWS: the arrows move one square at a time
+document.querySelectorAll(".row-section").forEach((section) => {
+  const row = section.querySelector(".row");
+  const [back, forward] = section.querySelectorAll(".arrows button");
+
+  function move(direction) {
+    const [first, second] = row.children;
+    const step = second ? second.offsetLeft - first.offsetLeft : row.clientWidth;
+    row.scrollBy({ left: direction * step });
+  }
+
+  // Grey out an arrow when there is nothing more on that side
+  function updateArrows() {
+    const end = row.scrollWidth - row.clientWidth;
+    back.disabled = row.scrollLeft < 5;
+    forward.disabled = row.scrollLeft > end - 5;
+  }
+
+  back.addEventListener("click", () => move(-1));
+  forward.addEventListener("click", () => move(1));
+  row.addEventListener("scroll", updateArrows);
+  window.addEventListener("resize", updateArrows);
+  updateArrows();
+});
+
 // FOOTER: keep the year up to date
 document.querySelector("#year").textContent = new Date().getFullYear();

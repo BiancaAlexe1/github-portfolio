@@ -20,8 +20,8 @@
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Main">
       <a href="#about">About me</a>
-      <a href="#work">Selected work</a>
-      <a href="#modelling">3D modelling</a>
+      <a href="#work">Featured work</a>
+      <a href="#modelling">3D models</a>
       <a href="#playground">Playground</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -75,10 +75,16 @@
       </div>
     </section>
 
-    <!-- MAIN PROJECTS: click a square to open its project page -->
-    <section id="work" class="band work">
-      <h2>Selected work</h2>
-      <div class="projects large">
+    <!-- FEATURED WORK: scrolls sideways. Copy an <article> block to add another one -->
+    <section id="work" class="band row-section work">
+      <div class="row-head">
+        <h2>Featured work</h2>
+        <div class="arrows">
+          <button type="button" aria-label="Scroll Featured work back">←</button>
+          <button type="button" aria-label="Scroll Featured work forward">→</button>
+        </div>
+      </div>
+      <div class="row" tabindex="0" role="region" aria-label="Featured work">
         <article class="project byou">
           <a href="project-byou.html">
             <!-- Swap the div below for your own picture, or use this one:
@@ -87,8 +93,7 @@
             <p class="category">Product and UX design</p>
             <h3>Modular Hair Accessory System</h3>
           </a>
-          <p>A 3D-printed base with interchangeable charms that turns a regular hair clip into your own accessory, and the shop to buy it from.</p>
-          <p class="tools">Tools: Figma, Blender</p>
+          <p>A 3D-printed base with interchangeable charms that turns a regular hair clip into your own accessory.</p>
         </article>
         <article class="project seek">
           <a href="project-seek.html">
@@ -98,8 +103,7 @@
             <p class="category">Product design</p>
             <h3>Seek</h3>
           </a>
-          <p>A small rescue robot that finds earthquake survivors, reads their vital signs and gives rescue teams a priority list.</p>
-          <p class="tools">Tools: insert tools here</p>
+          <p>A rescue robot that finds earthquake survivors and gives rescue teams a priority list.</p>
         </article>
         <article class="project neighbourhood">
           <a href="project-neighbourhood.html">
@@ -109,8 +113,16 @@
             <p class="category">Branding</p>
             <h3>Neighbourhood Identity</h3>
           </a>
-          <p>A typography booklet and business card based on research into the band The Neighbourhood and their brand.</p>
-          <p class="tools">Tools: Adobe Illustrator, Photoshop</p>
+          <p>A typography booklet and business card for the band The Neighbourhood.</p>
+        </article>
+        <article class="project see-rise">
+          <a href="project-see-rise.html">
+            <!-- Swap the div below for: <img src="images/my-photo.jpg" alt="What the photo shows"> -->
+            <div class="placeholder">Insert image here</div>
+            <p class="category">Data physicalization</p>
+            <h3>See Rise</h3>
+          </a>
+          <p>An immersive room that turns climate predictions for the future into data physicalization.</p>
         </article>
         <article class="project thesis">
           <a href="project-thesis.html">
@@ -119,70 +131,81 @@
             <p class="category">Thesis</p>
             <h3>Insert thesis title here</h3>
           </a>
-          <p>Insert description here.</p>
-          <p class="tools">Tools: insert tools here</p>
+          <p>Insert a short description here.</p>
         </article>
       </div>
     </section>
 
-    <!-- 3D MODELLING: copy an <article> block to add another one -->
-    <section id="modelling" class="band modelling">
-      <h2>3D modelling</h2>
-      <div class="projects">
+    <!-- 3D MODELS: scrolls sideways. Copy an <article> block to add another one -->
+    <section id="modelling" class="band row-section modelling">
+      <div class="row-head">
+        <h2>3D models</h2>
+        <div class="arrows">
+          <button type="button" aria-label="Scroll 3D models back">←</button>
+          <button type="button" aria-label="Scroll 3D models forward">→</button>
+        </div>
+      </div>
+      <div class="row" tabindex="0" role="region" aria-label="3D models">
         <article class="project">
           <!-- Swap the div below for: <img src="images/my-photo.jpg" alt="What the photo shows"> -->
           <div class="placeholder">Insert image here</div>
           <h3>Model title 1</h3>
-          <p>Insert what it does here.</p>
-          <p>Insert how it was made here.</p>
-          <p class="tools">Tools: insert tools here</p>
+          <p>Insert a short description here: what it does and how it was made.</p>
         </article>
         <article class="project">
           <!-- Swap the div below for: <img src="images/my-photo.jpg" alt="What the photo shows"> -->
           <div class="placeholder">Insert image here</div>
           <h3>Model title 2</h3>
-          <p>Insert what it does here.</p>
-          <p>Insert how it was made here.</p>
-          <p class="tools">Tools: insert tools here</p>
+          <p>Insert a short description here: what it does and how it was made.</p>
         </article>
         <article class="project">
           <!-- Swap the div below for: <img src="images/my-photo.jpg" alt="What the photo shows"> -->
           <div class="placeholder">Insert image here</div>
           <h3>Model title 3</h3>
-          <p>Insert what it does here.</p>
-          <p>Insert how it was made here.</p>
-          <p class="tools">Tools: insert tools here</p>
+          <p>Insert a short description here: what it does and how it was made.</p>
+        </article>
+        <article class="project">
+          <!-- Swap the div below for: <img src="images/my-photo.jpg" alt="What the photo shows"> -->
+          <div class="placeholder">Insert image here</div>
+          <h3>Model title 4</h3>
+          <p>Insert a short description here: what it does and how it was made.</p>
         </article>
       </div>
     </section>
 
-    <!-- PLAYGROUND: copy an <article> block to add another one -->
-    <section id="playground" class="band playground">
-      <h2>Playground and experiments</h2>
-      <div class="projects">
+    <!-- PLAYGROUND: scrolls sideways. Copy an <article> block to add another one -->
+    <section id="playground" class="band row-section playground">
+      <div class="row-head">
+        <h2>Playground</h2>
+        <div class="arrows">
+          <button type="button" aria-label="Scroll Playground back">←</button>
+          <button type="button" aria-label="Scroll Playground forward">→</button>
+        </div>
+      </div>
+      <div class="row" tabindex="0" role="region" aria-label="Playground">
         <article class="project">
           <!-- Swap the div below for: <img src="images/my-photo.jpg" alt="What the photo shows"> -->
           <div class="placeholder">Insert image here</div>
           <h3>Games and code</h3>
-          <p>Insert what it does here.</p>
-          <p>Insert how it was made here.</p>
-          <p class="tools">Tools: insert tools here</p>
+          <p>Insert a short description here: what it does and how it was made.</p>
         </article>
         <article class="project">
           <!-- Swap the div below for: <img src="images/my-photo.jpg" alt="What the photo shows"> -->
           <div class="placeholder">Insert image here</div>
           <h3>Art</h3>
-          <p>Insert what it does here.</p>
-          <p>Insert how it was made here.</p>
-          <p class="tools">Tools: insert tools here</p>
+          <p>Insert a short description here: what it does and how it was made.</p>
         </article>
         <article class="project">
           <!-- Swap the div below for: <img src="images/my-photo.jpg" alt="What the photo shows"> -->
           <div class="placeholder">Insert image here</div>
-          <h3>Experiment</h3>
-          <p>Insert what it does here.</p>
-          <p>Insert how it was made here.</p>
-          <p class="tools">Tools: insert tools here</p>
+          <h3>Experiment 1</h3>
+          <p>Insert a short description here: what it does and how it was made.</p>
+        </article>
+        <article class="project">
+          <!-- Swap the div below for: <img src="images/my-photo.jpg" alt="What the photo shows"> -->
+          <div class="placeholder">Insert image here</div>
+          <h3>Experiment 2</h3>
+          <p>Insert a short description here: what it does and how it was made.</p>
         </article>
       </div>
     </section>
