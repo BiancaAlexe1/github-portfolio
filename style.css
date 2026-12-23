@@ -15,6 +15,7 @@
 .byou { --accent: #e3b5ab; }
 .seek { --accent: #f2594b; }
 .neighbourhood { --accent: #7fb6d6; }
+.thesis { --accent: #f0c35a; }
 
 /* BASICS */
 * {
@@ -177,7 +178,8 @@ nav a.active {
 
 /* PROJECT SECTIONS */
 .work { background: var(--coffee); }
-.personal { background: var(--violet); }
+.modelling { background: var(--violet); }
+.playground { background: var(--teal); color: var(--coffee); }
 
 .projects {
   display: grid;
@@ -188,6 +190,11 @@ nav a.active {
 
 .project h3 {
   margin: 18px 0 6px;
+}
+
+/* Main projects: two bigger squares per row */
+.projects.large {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
 }
 
 .large h3 {
@@ -232,6 +239,8 @@ nav a.active {
 .project:nth-child(3n + 1) .placeholder { background: var(--sky); color: var(--coffee); }
 .project:nth-child(3n + 2) .placeholder { background: var(--teal); color: var(--coffee); }
 .project:nth-child(3n) .placeholder { background: var(--paper); color: var(--coffee); }
+
+.playground .project:nth-child(3n + 2) .placeholder { background: var(--amethyst); color: var(--paper); }
 
 /* Main projects: the square and label use the project's own accent colour */
 .work .project .placeholder,
@@ -577,6 +586,22 @@ footer {
 .text h2 + p,
 .text p + p {
   margin-top: 16px;
+}
+
+.text h3 {
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+
+/* A spot that still needs your text: write it, then remove class="todo" */
+.todo {
+  padding: 24px;
+  border: 2px dashed var(--accent);
+  border-radius: 8px;
+}
+
+.columns + .todo {
+  margin-top: 32px;
 }
 
 .text ul {
