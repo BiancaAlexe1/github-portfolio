@@ -605,16 +605,6 @@ footer {
 }
 
 /* SEEK: full-width picture with the title on top, like the cover slide */
-.seek main {
-  --title-font: "Inter", "Segoe UI", sans-serif;
-}
-
-.seek main h1,
-.seek main h2 {
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
 .seek-hero {
   position: relative;
   background: #232323; /* same dark grey as the picture */
@@ -636,6 +626,8 @@ footer {
 }
 
 .seek-hero h1 {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
   font-size: clamp(4.5rem, 10vw, 9rem);
   line-height: 1;
 }
@@ -655,24 +647,11 @@ footer {
   line-height: 1.35;
 }
 
-.seek main {
-  background: #191916; /* same black as the exploded view */
-}
-
-.problem {
-  padding-bottom: 0;
-}
-
-.seek .facts {
-  grid-template-columns: 2fr 1fr 2fr;
-  gap: 24px 64px;
-}
-
 /* The three steps, joined by a glowing red line like the rings on the robot */
 .mission {
   display: grid;
   grid-template-columns: 1fr 1.5fr 1fr;
-  margin: 56px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -692,7 +671,7 @@ footer {
   height: 30px;
   border: 5px solid #ff1e14;
   border-radius: 50%;
-  background: #191916;
+  background: var(--black);
   box-shadow: 0 0 22px #ff1e14;
 }
 
@@ -716,45 +695,32 @@ footer {
   font-size: 1.15rem;
 }
 
-/* What is inside: dark wall, white floor, with the parts standing on the line */
-.inside {
-  background: #fff;
-  color: var(--black);
-}
-
-.inside h2 {
-  padding-bottom: 32px;
-  background: #191916;
-  color: var(--paper);
-}
-
-.exploded {
-  background: linear-gradient(#191916 21.6%, #bfbfbf 21.6%, #bfbfbf 27%, #fff 31%);
-}
-
-.exploded img {
-  width: min(100%, 1395px);
-  height: auto;
-  margin: 0 auto;
-  /* fades the picture into the background on the sides and bottom */
-  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(#000 88%, transparent);
-  mask-composite: intersect;
-}
-
+/* The parts of the robot, in two columns */
 .parts {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
-  gap: 14px 28px;
   margin: 0;
-  padding-top: 32px;
+  padding: 0;
+  columns: 2;
+  column-gap: 28px;
   font-size: 1.15rem;
-  font-weight: 600;
   list-style: none;
 }
 
-.seek .next {
-  background: var(--accent);
-  color: var(--black);
+.parts li {
+  margin-bottom: 8px;
+  break-inside: avoid;
+}
+
+/* The wheel picture with its three steps stacked next to it */
+.mechanism {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.mechanism .steps {
+  grid-template-columns: 1fr;
+  margin: 0 0 36px; /* lines the last step up with the bottom of the picture */
 }
 
 .tinted { background: var(--violet); }
@@ -936,8 +902,8 @@ figcaption {
     grid-template-columns: 1fr;
   }
 
-  .seek .facts,
-  .mission {
+  .mission,
+  .mechanism {
     grid-template-columns: 1fr;
   }
 

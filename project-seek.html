@@ -44,21 +44,35 @@
       <dl class="facts">
         <div>
           <dt>My contribution</dt>
-          <dd>Ideation, product design, research and UX, in a team of three. My teammates did the 3D modelling.</dd>
+          <dd>Ideation</dd>
+          <dd>Product design</dd>
+          <dd>Research</dd>
+          <dd>UX</dd>
+        </div>
+        <div>
+          <dt>Type</dt>
+          <dd>Team of three</dd>
+          <dd>3D modelling by my teammates</dd>
         </div>
         <div>
           <dt>Tools</dt>
-          <dd>Vizcom, Figma, Miro and Adobe Premiere Pro</dd>
+          <dd>Vizcom</dd>
+          <dd>Midjourney</dd>
+          <dd>Figma</dd>
+          <dd>Miro</dd>
+          <dd>Adobe Premiere Pro</dd>
         </div>
         <div>
           <dt>Project</dt>
-          <dd>Mobility Design with Generative AI, KAIST Department of Industrial Design, October 2025</dd>
+          <dd>Mobility Design with Generative AI</dd>
+          <dd>KAIST Industrial Design</dd>
+          <dd>October 2025</dd>
         </div>
       </dl>
     </section>
 
     <!-- THE PROBLEM -->
-    <section class="band split problem">
+    <section class="band tinted split">
       <h2>The problem</h2>
       <div class="text">
         <p>After an earthquake, time is of the essence. Survivors can be trapped under rubble, where rescuers can't easily see or reach them.</p>
@@ -66,15 +80,21 @@
       </div>
     </section>
 
-    <!-- THE SOLUTION: what it does, then the three steps on the red line -->
-    <section class="band">
-      <div class="split">
+    <!-- THE SOLUTION -->
+    <section class="band accent split">
+      <div class="text">
         <h2>The solution</h2>
-        <div class="text">
-          <p>A rescue robot that not only locates trapped survivors but also applies a wearable patch to gather their vital signs. These readings are then shared with rescue teams in real time, allowing them to see who needs urgent attention first.</p>
-          <p>By turning raw discovery into actionable medical insight, the system creates a reliable rescue priority list that helps teams save more lives, faster.</p>
-        </div>
+        <p>A rescue robot that not only locates trapped survivors but also applies a wearable patch to gather their vital signs. These readings are then shared with rescue teams in real time, allowing them to see who needs urgent attention first.</p>
+        <p>By turning raw discovery into actionable medical insight, the system creates a reliable rescue priority list that helps teams save more lives, faster.</p>
       </div>
+      <figure>
+        <img src="images/seek-priority-list.jpg" alt="Two phones: one shows the rescue priority list, ordered from red to green, the other shows patients on a map" width="930" height="626" loading="lazy">
+        <figcaption>The rescue priority list and the map of connected patients</figcaption>
+      </figure>
+    </section>
+
+    <!-- THE THREE STEPS, on the red line -->
+    <section class="band" aria-label="The rescue mission in three steps">
       <ol class="mission">
         <li>
           <h3>Drone deployment</h3>
@@ -91,24 +111,49 @@
       </ol>
     </section>
 
-    <!-- PARTS -->
-    <section class="inside">
-      <h2 class="band">What is inside</h2>
-      <div class="exploded">
-        <img src="images/seek-exploded.jpg" alt="Exploded view of the robot: wheel cover, spines, motor, rings, body and sensors" width="1395" height="347" loading="lazy">
+    <!-- WHAT IS INSIDE -->
+    <section class="band tinted">
+      <div class="split">
+        <h2>What is inside</h2>
+        <ul class="parts">
+          <li>DC and rotational servo motors</li>
+          <li>Pulley expansion mechanism</li>
+          <li>Skin-adhesive bio-electrode</li>
+          <li>Microspines</li>
+          <li>Vacuum</li>
+          <li>LiDAR</li>
+          <li>Camera</li>
+          <li>Flashlight</li>
+          <li>Microphone</li>
+          <li>Speaker</li>
+        </ul>
       </div>
-      <ul class="band parts">
-        <li>DC and rotational servo motors</li>
-        <li>Camera</li>
-        <li>LiDAR</li>
-        <li>Skin-adhesive bio-electrode</li>
-        <li>Pulley expansion mechanism</li>
-        <li>Vacuum</li>
-        <li>Microspines</li>
-        <li>Speaker</li>
-        <li>Microphone</li>
-        <li>Flashlight</li>
-      </ul>
+      <div class="gallery">
+        <figure>
+          <img src="images/seek-exploded.jpg" alt="Exploded view of the robot: wheel cover, spines, motor, rings, body and sensors" width="1395" height="347" loading="lazy">
+          <figcaption>Exploded view</figcaption>
+        </figure>
+      </div>
+      <div class="mechanism">
+        <figure>
+          <img src="images/seek-mechanism.jpg" alt="Inside of the wheel, with labels for the small gear, big gear, micro spine plates and micro spines" width="650" height="540" loading="lazy">
+          <figcaption>How the wheel climbs</figcaption>
+        </figure>
+        <ol class="steps">
+          <li>
+            <h3>Small gear</h3>
+            <p>It is motorised and turns the big gear.</p>
+          </li>
+          <li>
+            <h3>Big gear</h3>
+            <p>Its rotation expands or retracts the micro spine plates.</p>
+          </li>
+          <li>
+            <h3>Micro spines</h3>
+            <p>They grip onto porous materials to climb. They retract on smooth surfaces or when applying the patch.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <!-- NEXT PROJECT -->
