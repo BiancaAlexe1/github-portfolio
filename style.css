@@ -458,48 +458,63 @@ nav a.active {
   font-size: 1.2rem;
 }
 
+/* One dark panel for teaching, education and tools */
 .details {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  grid-template-columns: 1.35fr 1fr 1.15fr;
+  gap: 40px 56px;
   margin-top: 64px;
-}
-
-.panel {
-  --title: var(--gold);
   padding: clamp(24px, 3.5vw, 44px);
-  border-top: 3px solid var(--title);
   border-radius: 6px;
   background: #17111f;
 }
 
-.panel.education {
-  --title: var(--lilac);
-}
+.teaching { --title: var(--gold); }
+.education { --title: var(--lilac); }
+.skills { --title: var(--blue); }
 
-.panel.skills {
-  --title: var(--blue);
-}
-
-.panel h3 {
+.details h3 {
   margin-bottom: 14px;
   color: var(--title);
   font: 600 1.35rem/1.2 var(--title-font);
 }
 
-.panel * + h3 {
+.details * + h3 {
   margin-top: 36px;
 }
 
-.panel p + p {
+.details p + p {
   margin-top: 4px;
 }
 
-.panel p + p:has(strong) {
+.details p + p:has(strong),
+.teaching p + p {
   margin-top: 16px;
 }
 
-.panel ul {
+/* Courses on the left, years on the right */
+.teaching dl {
+  margin: 0 0 20px;
+}
+
+.teaching dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid #3a2f48;
+}
+
+.teaching dt {
+  font-weight: 600;
+}
+
+.teaching dd {
+  margin: 0;
+  color: var(--gold);
+}
+
+.details ul {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -508,37 +523,10 @@ nav a.active {
   list-style: none;
 }
 
-.panel li {
+.details li {
   padding: 8px 16px;
   border-radius: 6px;
   background: #22304a;
-}
-
-/* The teaching jobs: full width, with the courses in large gold letters */
-.panel.teaching {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 28px 64px;
-  align-items: center;
-  background: linear-gradient(100deg, #3a2a14, #17111f 65%);
-}
-
-.teaching h3 {
-  color: var(--paper);
-}
-
-.teaching ul {
-  display: block;
-}
-
-.teaching li {
-  padding: 14px 0;
-  border-top: 1px solid #f0c27b55;
-  border-radius: 0;
-  background: none;
-  color: var(--gold);
-  font: 600 clamp(1.25rem, 2.6vw, 1.9rem)/1.2 var(--title-font);
 }
 
 /* BACKGROUND PETALS: they stay behind everything on the page */
@@ -669,6 +657,10 @@ footer {
 
 .seek main {
   background: #191916; /* same black as the exploded view */
+}
+
+.problem {
+  padding-bottom: 0;
 }
 
 .seek .facts {
@@ -805,10 +797,6 @@ footer {
   border-radius: 8px;
 }
 
-.columns + .todo {
-  margin-top: 32px;
-}
-
 .text ul {
   margin: 16px 0 0;
   padding-left: 1.2em;
@@ -821,17 +809,6 @@ footer {
 .split img {
   width: 100%;
   height: auto;
-}
-
-.columns {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 28px;
-}
-
-.columns h3 {
-  font-weight: 700;
 }
 
 .gallery {
@@ -894,6 +871,14 @@ figcaption {
 
 /* SMALLER SCREENS */
 @media (max-width: 1000px) {
+  .details {
+    grid-template-columns: 1fr 1.15fr;
+  }
+
+  .teaching {
+    grid-column: 1 / -1;
+  }
+
   /* Title first, then the picture below it */
   .seek-hero {
     display: flex;
@@ -943,10 +928,8 @@ figcaption {
 @media (max-width: 700px) {
   .intro,
   .details,
-  .panel.teaching,
   .project-hero,
   .split,
-  .columns,
   .gallery.two,
   .gallery.three,
   .gallery.screens {
