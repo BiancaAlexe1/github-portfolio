@@ -4,6 +4,7 @@
   --pink: #dc6bad;
   --gold: #f0c27b;
   --blue: #9cc3ea;
+  --lilac: #c4b5f7;
   --purple: #2f1233;
   --violet: #140e1a;
   --black: #050404;
@@ -472,6 +473,10 @@ nav a.active {
   background: #17111f;
 }
 
+.panel.education {
+  --title: var(--lilac);
+}
+
 .panel.skills {
   --title: var(--blue);
 }
@@ -507,6 +512,33 @@ nav a.active {
   padding: 8px 16px;
   border-radius: 6px;
   background: #22304a;
+}
+
+/* The teaching jobs: full width, with the courses in large gold letters */
+.panel.teaching {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 28px 64px;
+  align-items: center;
+  background: linear-gradient(100deg, #3a2a14, #17111f 65%);
+}
+
+.teaching h3 {
+  color: var(--paper);
+}
+
+.teaching ul {
+  display: block;
+}
+
+.teaching li {
+  padding: 14px 0;
+  border-top: 1px solid #f0c27b55;
+  border-radius: 0;
+  background: none;
+  color: var(--gold);
+  font: 600 clamp(1.25rem, 2.6vw, 1.9rem)/1.2 var(--title-font);
 }
 
 /* BACKGROUND PETALS: they stay behind everything on the page */
@@ -911,6 +943,7 @@ figcaption {
 @media (max-width: 700px) {
   .intro,
   .details,
+  .panel.teaching,
   .project-hero,
   .split,
   .columns,
