@@ -16,7 +16,7 @@
 /* PROJECT COLOURS: used on the project's page and its square on the landing page */
 .byou { --accent: #e3b5ab; }
 .seek { --accent: #f2594b; }
-.neighbourhood { --accent: #7fb6d6; }
+.neighbourhood { --accent: #112c2e; --on-accent: #f3e8ee; } /* dark, so it needs light text */
 .see-rise { --accent: #a99be8; }
 .thesis { --accent: #dc6bad; }
 
@@ -432,7 +432,7 @@ nav a.active {
 .work .project .placeholder,
 .category {
   background: var(--accent);
-  color: var(--black);
+  color: var(--on-accent, var(--black));
 }
 
 .category {
@@ -581,7 +581,7 @@ footer {
 .project-hero,
 .accent {
   background: var(--accent);
-  color: var(--black);
+  color: var(--on-accent, var(--black));
 }
 
 .project-hero h1 {
@@ -816,7 +816,7 @@ figcaption {
   padding: 18px;
   border-radius: 8px;
   background: var(--accent);
-  color: var(--black);
+  color: var(--on-accent, var(--black));
   counter-increment: step;
 }
 
