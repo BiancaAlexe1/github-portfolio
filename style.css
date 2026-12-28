@@ -315,7 +315,6 @@ nav a.active {
 
 /* PROJECT SECTIONS */
 /* See-through tints, so the petals behind the page stay visible */
-.modelling { background: linear-gradient(transparent, #1b315c55 50%, transparent); }
 .playground { background: linear-gradient(transparent, #5c183f55 50%, transparent); }
 
 /* Rows that scroll sideways. The row runs to the edge of the screen,
@@ -566,6 +565,85 @@ nav a.active {
 
 footer {
   padding: 24px max(5vw, calc((100% - 1240px) / 2));
+}
+
+/* CAT PAGE */
+.cat { --accent: #eba25a; }
+
+.cat-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: clamp(480px, 50vw, min(760px, calc(100vh - 64px)));
+  overflow: hidden;
+  background: #222; /* same dark grey as the render */
+}
+
+/* The sides of the render fade into the background */
+.cat-hero img {
+  position: absolute;
+  top: 0;
+  left: 72%;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  transform: translateX(-53%);
+  mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
+}
+
+.cat-hero div {
+  position: relative;
+  max-width: 48%;
+}
+
+.cat-hero h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+.cat-hero .subtitle {
+  margin: 16px 0 8px;
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.moves video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.moves figcaption {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.in-game {
+  position: relative;
+  margin-top: 40px;
+}
+
+.in-game img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.spot {
+  position: absolute;
+  top: 22.6%;
+  left: 63.7%;
+  width: 12%;
+  aspect-ratio: 1;
+  margin: -6% 0 0 -6%;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  animation: spot 2.4s ease-in-out infinite;
+}
+
+@keyframes spot {
+  50% { transform: scale(1.15); opacity: 0.55; }
 }
 
 /* PROJECT PAGES */
@@ -923,6 +1001,21 @@ figcaption {
     grid-template-columns: 1fr 1fr;
   }
 
+  /* The cat sits above its title */
+  .cat-hero {
+    height: 640px;
+    align-items: flex-end;
+  }
+
+  .cat-hero img {
+    left: 50%;
+    height: 400px;
+  }
+
+  .cat-hero div {
+    max-width: none;
+  }
+
   /* The moon and the branch sit above the text */
   .hero {
     --moon-x: 60%;
@@ -947,5 +1040,9 @@ figcaption {
 
   .petals {
     display: none;
+  }
+
+  .spot {
+    animation: none;
   }
 }

@@ -113,5 +113,20 @@ function dropPetal() {
 
 if (drift) dropPetal();
 
+// VIDEO LOOPS: play only while they are on screen.
+// Visitors who prefer less motion get a play button instead.
+const videoObserver = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    // A video that scrolls away before it starts rejects play(), which is fine
+    if (isIntersecting) target.play().catch(() => {});
+    else target.pause();
+  });
+});
+
+document.querySelectorAll("video").forEach((video) => {
+  if (lessMotion.matches) video.controls = true;
+  else videoObserver.observe(video);
+});
+
 // FOOTER: keep the year up to date
 document.querySelector("#year").textContent = new Date().getFullYear();

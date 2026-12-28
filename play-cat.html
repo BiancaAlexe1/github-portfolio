@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Model Cat | Alexe Bianca</title>
+  <meta name="description" content="A 3D cat by Alexe Bianca, made in Blender and animated for a game project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Unbounded:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="cat">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <a class="logo" href="index.html">Alexe Bianca</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="index.html#about">About me</a>
+      <a href="index.html#work">Featured work</a>
+      <a href="index.html#playground">Playground</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- TITLE -->
+    <section class="band cat-hero">
+      <img src="images/cat-render.jpg" alt="3D render of a calico cat walking towards you with its tail up" width="1202" height="678">
+      <div>
+        <h1>3D Model Cat</h1>
+        <p class="subtitle">Animated game asset</p>
+        <p>Made in Blender and animated for a game project.</p>
+      </div>
+    </section>
+
+    <!-- ANIMATIONS: short silent loops. script.js plays them while they are on screen -->
+    <section class="band">
+      <h2>The moves</h2>
+      <div class="gallery two moves">
+        <figure>
+          <video src="videos/cat-run.mp4" poster="images/cat-run.jpg" width="800" height="600" aria-label="The cat running" muted loop playsinline preload="metadata"></video>
+          <figcaption>Run</figcaption>
+        </figure>
+        <figure>
+          <video src="videos/cat-jump.mp4" poster="images/cat-jump.jpg" width="800" height="600" aria-label="The cat jumping" muted loop playsinline preload="metadata"></video>
+          <figcaption>Jump</figcaption>
+        </figure>
+        <figure>
+          <video src="videos/cat-walk.mp4" poster="images/cat-walk.jpg" width="800" height="600" aria-label="The cat walking" muted loop playsinline preload="metadata"></video>
+          <figcaption>Walk</figcaption>
+        </figure>
+        <figure>
+          <video src="videos/cat-knock.mp4" poster="images/cat-knock.jpg" width="800" height="600" aria-label="The cat reaching out a front paw to knock something over" muted loop playsinline preload="metadata"></video>
+          <figcaption>Knock things over</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- IN THE GAME: .spot is the ring around the cat -->
+    <section class="band tinted">
+      <h2>In the game</h2>
+      <div class="in-game">
+        <img src="images/cat-in-game.jpg" alt="The game seen from above: the calico cat stands by a purple picnic blanket, between hedges, trees and white flowers" width="937" height="553" loading="lazy">
+        <span class="spot"></span>
+      </div>
+    </section>
+
+    <!-- BACK -->
+    <a class="band next" href="index.html#playground">Back to Playground</a>
+  </main>
+
+  <footer>© <span id="year">2026</span> Alexe Bianca</footer>
+</body>
+</html>
