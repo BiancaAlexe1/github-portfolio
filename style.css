@@ -529,6 +529,23 @@ nav a.active {
   background: #22304a;
 }
 
+/* Two pictures in one place: the top one fades in and out */
+.fade {
+  position: relative;
+}
+
+.fade img + img {
+  position: absolute;
+  inset: 0;
+  animation: fade 9s ease-in-out infinite;
+}
+
+@keyframes fade {
+  0%, 35% { opacity: 0; }
+  50%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 /* BACKGROUND PETALS: they stay behind everything on the page */
 .drift {
   position: fixed;
@@ -1048,7 +1065,8 @@ figcaption {
     display: none;
   }
 
-  .spot {
+  .spot,
+  .fade img + img {
     animation: none;
   }
 }
