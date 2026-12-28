@@ -892,7 +892,8 @@ figure {
   margin: 0;
 }
 
-figure img {
+figure img,
+.gallery > img {
   width: 100%;
   height: auto;
   border-radius: 6px;
@@ -911,6 +912,10 @@ figcaption {
   padding: 0;
   list-style: none;
   counter-reset: step;
+}
+
+.steps.five {
+  grid-template-columns: repeat(5, 1fr);
 }
 
 .steps li {
@@ -944,6 +949,10 @@ figcaption {
 
   .teaching {
     grid-column: 1 / -1;
+  }
+
+  .steps.five {
+    grid-template-columns: 1fr;
   }
 
   /* Title first, then the picture below it */
@@ -1026,7 +1035,7 @@ figcaption {
 
   /* The picture sits above the title */
   .scene-hero {
-    height: 640px;
+    height: 690px;
     align-items: flex-end;
   }
 
