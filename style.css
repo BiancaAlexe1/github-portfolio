@@ -17,6 +17,7 @@
 .byou { --accent: #e3b5ab; }
 .seek { --accent: #f2594b; }
 .neighbourhood { --accent: #112c2e; --on-accent: #f3e8ee; } /* dark, so it needs light text */
+.interlude { --accent: #5a1520; --on-accent: #f3e8ee; }
 .see-rise { --accent: #a99be8; }
 .thesis { --accent: #dc6bad; }
 
@@ -567,20 +568,21 @@ footer {
   padding: 24px max(5vw, calc((100% - 1240px) / 2));
 }
 
-/* CAT PAGE */
-.cat { --accent: #eba25a; }
+/* CAT AND INTERLUDE: one wide picture with the title next to it */
+.cat { --accent: #eba25a; --scene: #222; --highlight: #eba25a; }
+.interlude { --scene: #0a0e0b; --highlight: var(--gold); }
 
-.cat-hero {
+.scene-hero {
   position: relative;
   display: flex;
   align-items: center;
   height: clamp(480px, 50vw, min(760px, calc(100vh - 64px)));
   overflow: hidden;
-  background: #222; /* same dark grey as the render */
+  background: var(--scene); /* same colour as the edges of the picture */
 }
 
-/* The sides of the render fade into the background */
-.cat-hero img {
+/* The sides of the picture fade into the background */
+.scene-hero img {
   position: absolute;
   top: 0;
   left: 72%;
@@ -591,18 +593,18 @@ footer {
   mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
 }
 
-.cat-hero div {
+.scene-hero div {
   position: relative;
   max-width: 48%;
 }
 
-.cat-hero h1 {
+.scene-hero h1 {
   font-size: clamp(2.5rem, 6vw, 5rem);
 }
 
-.cat-hero .subtitle {
+.scene-hero .subtitle {
   margin: 16px 0 8px;
-  color: var(--accent);
+  color: var(--highlight);
   font-size: 1.5rem;
   font-weight: 600;
 }
@@ -647,6 +649,10 @@ footer {
 }
 
 /* PROJECT PAGES */
+
+.rounded {
+  border-radius: 6px;
+}
 
 .project-hero,
 .split {
@@ -1001,18 +1007,18 @@ figcaption {
     grid-template-columns: 1fr 1fr;
   }
 
-  /* The cat sits above its title */
-  .cat-hero {
+  /* The picture sits above the title */
+  .scene-hero {
     height: 640px;
     align-items: flex-end;
   }
 
-  .cat-hero img {
+  .scene-hero img {
     left: 50%;
     height: 400px;
   }
 
-  .cat-hero div {
+  .scene-hero div {
     max-width: none;
   }
 
