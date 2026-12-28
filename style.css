@@ -570,7 +570,7 @@ footer {
 
 /* CAT AND INTERLUDE: one wide picture with the title next to it */
 .cat { --accent: #eba25a; --scene: #222; --highlight: #eba25a; }
-.interlude { --scene: #0a0e0b; --highlight: var(--gold); }
+.interlude { --scene: #030303; --highlight: var(--gold); --shift: -62%; --fade: 92%; --text-width: 37%; }
 
 .scene-hero {
   position: relative;
@@ -589,13 +589,13 @@ footer {
   width: auto;
   max-width: none;
   height: 100%;
-  transform: translateX(-53%);
-  mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
+  transform: translateX(var(--shift, -53%));
+  mask-image: linear-gradient(to right, transparent, #000 20%, #000 var(--fade, 80%), transparent);
 }
 
 .scene-hero div {
   position: relative;
-  max-width: 48%;
+  max-width: var(--text-width, 48%);
 }
 
 .scene-hero h1 {
